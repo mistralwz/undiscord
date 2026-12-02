@@ -1,13 +1,13 @@
 /* undiscord window */
 #undiscord.browser {
     box-shadow: var(--shadow-border), var(--shadow-high);
-        border: 1px solid var(--border-subtle);
+        border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
     overflow: hidden;
 }
 
 #undiscord.container,
 #undiscord .container {
-    background-color: var(--background-surface-high);
+    background-color: var(--background-surface-high, #2b2d31);
     border-radius: 8px;
     box-sizing: border-box;
     cursor: default;
@@ -15,18 +15,18 @@
 }
 
 #undiscord .header {
-    background-color: var(--background-tertiary);
+    background-color: var(--background-tertiary, #1e1f22);
     height: 48px;
     align-items: center;
     min-height: 48px;
     padding: 0 16px;
     display: flex;
-    color: var(--header-secondary);
+    color: var(--header-secondary, #b5bac1);
     cursor: grab;
 }
 
 #undiscord .header .icon {
-    color: var(--interactive-normal);
+    color: var(--interactive-normal, #b5bac1);
     margin-right: 8px;
     flex-shrink: 0;
     width: 24;
@@ -34,7 +34,7 @@
 }
 
 #undiscord .header .icon:hover {
-    color: var(--interactive-hover);
+    color: var(--interactive-hover, #dbdee1);
 }
 
 #undiscord .header h3 {
@@ -42,7 +42,7 @@
     line-height: 20px;
     font-weight: 500;
     font-family: var(--font-display);
-    color: var(--header-primary);
+    color: var(--header-primary, #f2f3f5);
     flex-shrink: 0;
     margin-right: 16px;
 }
@@ -54,14 +54,14 @@
 #undiscord .header .vert-divider {
     width: 1px;
     height: 24px;
-    background-color: var(--background-modifier-accent);
+    background-color: var(--background-modifier-accent, rgba(78, 80, 88, 0.48));
     margin-right: 16px;
     flex-shrink: 0;
 }
 
 #undiscord legend,
 #undiscord label {
-    color: var(--header-secondary);
+    color: var(--header-secondary, #b5bac1);
     font-size: 12px;
     line-height: 16px;
     font-weight: 500;
@@ -78,8 +78,8 @@
     box-sizing: border-box;
     width: 100%;
     border-radius: 3px;
-    color: var(--text-default);
-    background-color: var(--input-background);
+    color: var(--text-default, #dbdee1);
+    background-color: var(--input-background, #1e1f22);
     border: none;
     transition: border-color 0.2s ease-in-out 0s;
 }
@@ -99,11 +99,11 @@
     padding: 10px;
     height: 44px;
     
-    background-color: var(--input-background);
-    border: 1px solid var(--input-border);
+    background-color: var(--input-background, #1e1f22);
+    border: 1px solid var(--input-border, rgba(255, 255, 255, 0.1));
     border-radius: 8px;
     box-sizing: border-box;
-    color: var(--text-default);
+    color: var(--text-default, #dbdee1);
 }
 
 #undiscord fieldset {
@@ -117,8 +117,8 @@
     box-sizing: border-box;
     width: 100%;
     border-radius: 3px;
-    color: var(--text-default);
-    background-color: var(--input-background);
+    color: var(--text-default, #dbdee1);
+    background-color: var(--input-background, #1e1f22);
     border: none;
     transition: border-color 0.2s ease-in-out 0s;
 }
@@ -129,11 +129,11 @@
 #undiscord input[type="datetime-local"],
 #undiscord input[type="number"],
 #undiscord input[type="range"] {
-    background-color: var(--input-background);
-    border: 1px solid var(--input-border);
+    background-color: var(--input-background, #1e1f22);
+    border: 1px solid var(--input-border, rgba(255, 255, 255, 0.1));
     border-radius: 8px;
     box-sizing: border-box;
-    color: var(--text-default);
+    color: var(--text-default, #dbdee1);
     font-size: 16px;
     height: 44px;
     padding: 12px 10px;
@@ -146,19 +146,19 @@
     border: none;
     margin-bottom: 24px;
     padding-bottom: 4px;
-    border-bottom: 1px solid var(--background-modifier-accent);
+    border-bottom: 1px solid var(--background-modifier-accent, rgba(78, 80, 88, 0.48));
 }
 
 #undiscord .sectionDescription {
     margin-bottom: 16px;
-    color: var(--header-secondary);
+    color: var(--header-secondary, #b5bac1);
     font-size: 14px;
     line-height: 20px;
     font-weight: 400;
 }
 
 #undiscord a {
-    color: var(--text-link);
+    color: var(--text-link, #00a8fc);
     text-decoration: none;
 }
 
@@ -188,7 +188,7 @@
 
     /* lookFilled colorPrimary */
     color: rgb(255, 255, 255);
-    background-color: var(--button-secondary-background);
+    background-color: var(--button-secondary-background, #4e5058);
 }
 
 #undiscord .sizeMedium {
@@ -209,22 +209,22 @@
 
 /* lookFilled colorPrimary */
 #undiscord .accent {
-    background-color: var(--brand-experiment);
+    background-color: var(--brand-experiment, #5865f2);
 }
 
 #undiscord .danger {
-    background-color: var(--button-danger-background);
+    background-color: var(--button-danger-background, #da373c);
 }
 
 #undiscord .positive {
-    background-color: var(--button-positive-background);
+    background-color: var(--button-positive-background, #248046);
 }
 
 #undiscord .info {
     font-size: 12px;
     line-height: 16px;
     padding: 8px 10px;
-    color: var(--text-muted);
+    color: var(--text-muted, #949ba4);
 }
 
 /* Scrollbar */
@@ -241,14 +241,14 @@
     background-clip: padding-box;
     border: 2px solid transparent;
     border-radius: 4px;
-    background-color: var(--scrollbar-thin-thumb);
+    background-color: var(--scrollbar-thin-thumb, #1a1b1e);
     min-height: 40px;
 }
 
 #undiscord .scroll::-webkit-scrollbar-track {
-    border-color: var(--scrollbar-thin-track);
-    background-color: var(--scrollbar-thin-track);
-    border: 2px solid var(--scrollbar-thin-track);
+    border-color: var(--scrollbar-thin-track, transparent);
+    background-color: var(--scrollbar-thin-track, transparent);
+    border: 2px solid var(--scrollbar-thin-track, transparent);
 }
 
 /* fade scrollbar */
@@ -269,7 +269,7 @@
 
 #undiscord.redact x:not(:active) {
     color: transparent !important;
-    background-color: var(--primary-700) !important;
+    background-color: var(--primary-700, #1e1f22) !important;
     cursor: default;
     user-select: none;
 }
@@ -289,10 +289,10 @@
     font-size: 8pt;
     text-align: center;
     white-space: pre-wrap;
-    background-color: var(--background-floating);
+    background-color: var(--background-floating, #111214);
     -webkit-box-shadow: var(--elevation-high);
     box-shadow: var(--elevation-high);
-    color: var(--text-default);
+    color: var(--text-default, #dbdee1);
     border-radius: 5px;
     pointer-events: none;
 }

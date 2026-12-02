@@ -62,8 +62,14 @@ function initUI() {
   ui.undiscordBtn = createElm(buttonHtml);
   ui.undiscordBtn.onclick = toggleWindow;
   function mountBtn() {
-    const toolbar = document.querySelector('#app-mount [class*="-toolbar"]');
+    // Discord's hashed class names change over time (e.g. "toolbar-3_r2xA" -> "toolbar__9293f"), so try several patterns
+    const toolbar = document.querySelector([
+      '#app-mount [class*="-toolbar"]',
+      '#app-mount [class^="toolbar_"]',
+      '#app-mount [class*=" toolbar_"]',
+    ].join(','));
     if (toolbar) toolbar.appendChild(ui.undiscordBtn);
+    else console.warn('[undiscord] Could not find the Discord toolbar to mount the trash button.');
   }
   mountBtn();
   // watch for changes and re-mount button if necessary
@@ -81,11 +87,11 @@ function initUI() {
   function toggleWindow() {
     if (ui.undiscordWindow.style.display !== 'none') {
       ui.undiscordWindow.style.display = 'none';
-      ui.undiscordBtn.style.color = 'var(--interactive-normal)';
+      ui.undiscordBtn.style.color = 'var(--interactive-normal, #b5bac1)';
     }
     else {
       ui.undiscordWindow.style.display = '';
-      ui.undiscordBtn.style.color = 'var(--interactive-active)';
+      ui.undiscordBtn.style.color = 'var(--interactive-active, #ffffff)';
     }
   }
 

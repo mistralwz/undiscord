@@ -20,8 +20,8 @@ body.undiscord-pick-message [id^="message-content-"]:hover::after {
   height: 22px;
   line-height: 22px;
   font-family: var(--font-display);
-  background-color: var(--button-secondary-background);
-  color: var(--header-secondary);
+  background-color: var(--button-secondary-background, #4e5058);
+  color: var(--header-secondary, #b5bac1);
   font-size: 12px;
   font-weight: 500;
   text-transform: uppercase;
