@@ -452,6 +452,7 @@
 	    searchDelay: null, // Delay each time we fetch for more messages
 	    deleteDelay: null, // Delay between each delete operation
 	    maxAttempt: 2, // Attempts to delete a single message if it fails
+	    maxEmptyPages: 5, // Retries when search returns an empty page but Discord still reports results left
 	    askForConfirmation: true,
 	  };
 
@@ -462,6 +463,7 @@
 	    grandTotal: 0,
 	    offset: 0,
 	    iterations: 0,
+	    emptyPages: 0,
 
 	    _seachResponse: null,
 	    _messagesToDelete: [],
@@ -490,6 +492,7 @@
 	      grandTotal: 0,
 	      offset: 0,
 	      iterations: 0,
+	      emptyPages: 0,
 
 	      _seachResponse: null,
 	      _messagesToDelete: [],
@@ -570,6 +573,8 @@
 	      this.calcEtr();
 	      log.verb(`Estimated time remaining: ${msToHMS(this.stats.etr)}`);
 
+	      if (this.state._messagesToDelete.length || this.state._skippedMessages.length) this.state.emptyPages = 0;
+
 	      // if there are messages to delete, delete them
 	      if (this.state._messagesToDelete.length > 0) {
 
@@ -587,6 +592,11 @@
 	        this.state.offset += this.state._skippedMessages.length;
 	        log.verb('There\'s nothing we can delete on this page, checking next page...');
 	        log.verb(`Skipped ${this.state._skippedMessages.length} out of ${this.state._seachResponse.messages.length} in this page.`, `(Offset was ${oldOffset}, ajusted to ${this.state.offset})`);
+	      }
+	      else if (this.state._seachResponse.total_results > this.state.offset && this.state.emptyPages < this.options.maxEmptyPages) {
+	        // Discord's search index lags behind deletions, so a page can come back empty while results remain.
+	        this.state.emptyPages++;
+	        log.warn(`API returned an empty page, but Discord still reports ${this.state._seachResponse.total_results} results. Retrying... (${this.state.emptyPages}/${this.options.maxEmptyPages})`);
 	      }
 	      else {
 	        log.verb('Ended because API returned an empty page.');
@@ -679,7 +689,7 @@
 	    // not indexed yet
 	    if (resp.status === 202) {
 	      let w = (await resp.json()).retry_after * 1000;
-	      w = w || this.stats.searchDelay; // Fix retry_after 0
+	      w = w || this.options.searchDelay; // Fix retry_after 0
 	      this.stats.throttledCount++;
 	      this.stats.throttledTotalTime += w;
 	      log.warn(`This channel isn't indexed yet. Waiting ${w}ms for discord to index it...`);
@@ -691,12 +701,12 @@
 	      // searching messages too fast
 	      if (resp.status === 429) {
 	        let w = (await resp.json()).retry_after * 1000;
-	        w = w || this.stats.searchDelay; // Fix retry_after 0
+	        w = w || this.options.searchDelay; // Fix retry_after 0
 
 	        this.stats.throttledCount++;
 	        this.stats.throttledTotalTime += w;
-	        this.stats.searchDelay += w; // increase delay
-	        w = this.stats.searchDelay;
+	        this.options.searchDelay += w; // increase delay
+	        w = this.options.searchDelay;
 	        log.warn(`Being rate limited by the API for ${w}ms! Increasing search delay...`);
 	        this.printStats();
 	        log.verb(`Cooling down for ${w * 2}ms before retrying...`);
